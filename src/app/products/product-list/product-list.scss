@@ -1,99 +1,18 @@
+/* =========================================
+   PRODUCT PAGE – FingA Blue Design
+   ========================================= */
+
+/* Hauptcontainer */
 .product-container {
   padding: 24px;
-}
-
-.product-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  margin-bottom: 20px;
-}
-
-.product-header h1 {
-  margin: 0;
-}
-
-.search-field {
-  width: 320px;
-}
-
-.count-card {
-  margin-bottom: 20px;
-}
-
-.product-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
-}
-
-.product-card {
-  width: 100%;
+  background-color: #F4F9FC;
+  min-height: 100vh;
   box-sizing: border-box;
 }
 
-.product-card {
-  width: 100%;
-}
-
-.title-section {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.title-section h1 {
-  margin: 0;
-}
-
-.product-card mat-card-content {
-  padding-top: 16px;
-}
-
-.empty-card {
-  text-align: center;
-  padding: 30px;
-}
-
-.product-card {
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.product-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-.product-card {
-  cursor: pointer;
-  overflow: hidden;
-  transition: transform 0.2s ease;
-}
-
-.product-card:hover {
-  transform: translateY(-3px);
-}
-
-.product-photo {
-  width: 100%;
-  height: 220px;
-  overflow: hidden;
-}
-
-.product-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.product-price {
-  font-size: 18px;
-  font-weight: bold;
-}
-
+/* =========================================
+   Produkt-Header
+   ========================================= */
 
 .product-header {
   display: grid;
@@ -103,7 +22,29 @@
 
   padding: 24px 16px;
   min-height: 110px;
-  background: #fcf9ff;
+  margin-bottom: 20px;
+
+  background: #EAF4FA;
+  border-radius: 12px;
+  border: 1px solid #DCEAF2;
+  box-sizing: border-box;
+}
+
+.add-product-button {
+  background-color: #FFFFFF;
+  color: #356D8C !important;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: normal;
+  border: 1px solid #DCEAF2;
+  border-radius: 25px;
+  box-shadow: none;
+}
+
+.add-product-button:hover {
+  background-color: #EAF4FA;
+  color: #356D8C !important;
 }
 
 .title-section {
@@ -117,6 +58,7 @@
     font-size: 28px;
     font-weight: 650;
     white-space: nowrap;
+    color: #356D8C;
   }
 
   button {
@@ -127,18 +69,27 @@
   }
 }
 
+/* =========================================
+   Suchfeld
+   ========================================= */
+
 .search-field {
   width: 100%;
   margin-bottom: -1.25em;
 
   .mat-icon {
     margin-right: 10px;
+    color: #78B4D2;
   }
 }
 
+/* =========================================
+   Warenkorb-Button
+   ========================================= */
+
 .cart-button {
   justify-self: end;
-  color: #0057c2;
+  color: #356D8C;
   font-weight: 600;
   white-space: nowrap;
 
@@ -146,6 +97,172 @@
     margin-right: 5px;
   }
 }
+
+/* =========================================
+   Anzahl der Produkte
+   ========================================= */
+
+.count-card {
+  margin-bottom: 20px;
+  background-color: #FFFFFF;
+  border: 1px solid #DCEAF2;
+  border-left: 4px solid #78B4D2;
+  border-radius: 10px;
+}
+
+/* =========================================
+   Produktliste
+   ========================================= */
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* =========================================
+   Produkt-Cards
+   ========================================= */
+
+.product-card {
+  width: 100%;
+  box-sizing: border-box;
+
+  cursor: pointer;
+  overflow: hidden;
+
+  background-color: #FFFFFF;
+  border: 1px solid #DCEAF2;
+  border-radius: 12px;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(80, 140, 180, 0.18);
+}
+
+.product-card mat-card-content {
+  padding-top: 16px;
+}
+
+/* =========================================
+   Produktbilder
+   Bilder bleiben klar und unverändert
+   ========================================= */
+
+.product-photo {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.product-photo img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  display: block;
+
+  /* Keine Filter oder Abdunkelung */
+  filter: none;
+
+  transition: transform 0.3s ease;
+}
+
+/* Dezenter Zoom beim Hover */
+.product-card:hover .product-photo img {
+  transform: scale(1.03);
+}
+
+/* =========================================
+   Produktpreis
+   ========================================= */
+
+.product-price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #356D8C;
+}
+
+/* =========================================
+   Keine Produkte vorhanden
+   ========================================= */
+
+.empty-card {
+  text-align: center;
+  padding: 30px;
+
+  background-color: #EAF4FA;
+  border: 1px solid #DCEAF2;
+  border-radius: 12px;
+
+  color: #356D8C;
+}
+
+/* =========================================
+   Nachrichten
+   ========================================= */
+
+.success-message {
+  color: #2E7D32;
+  margin: 12px 0;
+  padding: 10px 14px;
+
+  background-color: #E8F5E9;
+  border-radius: 6px;
+}
+
+.error-message {
+  color: #C62828;
+  margin: 12px 0;
+  padding: 10px 14px;
+
+  background-color: #FFEBEE;
+  border-radius: 6px;
+}
+
+/* =========================================
+   Zurück-Button
+   ========================================= */
+
+.back-button-container {
+  position: fixed;
+  bottom: 20px;
+  left: 24px;
+  z-index: 1000;
+
+  background-color: #FFFFFF;
+  padding: 8px 0;
+  color: #356D8C;
+
+  border-radius: 8px;
+}
+
+/* =========================================
+   Warenkorb-Container
+   ========================================= */
+
+.cart-button-container {
+  position: fixed;
+  top: 100px;
+  right: 24px;
+  z-index: 1000;
+
+  background-color: #FFFFFF;
+  padding: 8px 0;
+  width: 200px;
+
+  border-radius: 8px;
+}
+
+/* =========================================
+   Responsive Design – Tablet
+   ========================================= */
 
 @media (max-width: 900px) {
   .product-header {
@@ -167,10 +284,19 @@
   }
 }
 
+/* =========================================
+   Responsive Design – Smartphone
+   ========================================= */
+
 @media (max-width: 560px) {
+  .product-container {
+    padding: 12px;
+  }
+
   .product-header {
     grid-template-columns: 1fr;
     padding: 20px 12px;
+    gap: 16px;
   }
 
   .title-section {
@@ -190,34 +316,19 @@
   .cart-button {
     justify-self: start;
   }
-}
 
-.success-message {
-  color: #2e7d32;
-  margin: 12px 0;
-}
+  .product-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 
-.error-message {
-  color: #c62828;
-  margin: 12px 0;
-}
+  .back-button-container {
+    left: 12px;
+    bottom: 12px;
+  }
 
-.back-button-container {
-  position: fixed;
-  bottom: 20px;
-  left: 24px;
-  z-index: 1000;
-  background-color: white;
-  padding: 8px 0;
+  .cart-button-container {
+    right: 12px;
+    width: auto;
+  }
 }
-
-.cart-button-container {
-  position: fixed;
-  top: 100px;
-  right: 24px;
-  z-index: 1000;
-  background-color: white;
-  padding: 8px 0;
-  width: 200px;
-}
-

@@ -101,6 +101,7 @@
         <!-- Weitere Fotos auswählen -->
         <button
             mat-stroked-button
+            style=" color: #356D8C ;"
             type="button"
             (click)="fileInput.click()"
             [disabled]="isSaving || selectedPhotos.length >= 4">
@@ -220,6 +221,7 @@
 
         <button
           mat-stroked-button
+          style=" color: #356D8C ;"
           type="button"
           [disabled]="isSaving"
           (click)="cancel()"
@@ -230,6 +232,7 @@
 
         <button
           mat-raised-button
+          style=" color: #356D8C ;"
           type="submit"
           [disabled]="productForm.invalid || isSaving"
         >

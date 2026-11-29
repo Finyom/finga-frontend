@@ -1,29 +1,41 @@
+/* Login-Seite */
 .login-container {
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #f5f7fa;
+  background: #F4F9FC;
 }
 
+/* Login-Card */
 .login-card {
   width: 400px;
   padding: 24px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid #DCEAF2;
+  box-shadow: 0 8px 24px rgba(80, 140, 180, 0.12);
 }
 
+/* Header der Card */
 mat-card-header {
   margin-bottom: 24px;
 }
 
+/* Titel */
 mat-card-title {
   font-size: 32px;
   font-weight: 600;
+  color: #356D8C;
 }
 
+/* Untertitel */
 mat-card-subtitle {
   margin-top: 8px;
+  color: #6B8798;
 }
 
+/* Formular */
 form {
   display: flex;
   flex-direction: column;
@@ -34,23 +46,34 @@ mat-form-field {
   width: 100%;
 }
 
+/* Login-Button */
 button {
   width: 100%;
   height: 48px;
   margin-top: 8px;
+  border-radius: 8px;
 }
 
+/* Card-Actions */
 mat-card-actions {
   justify-content: center;
   gap: 6px;
   margin-top: 16px;
 }
 
+/* Erfolgsnachricht */
 .success-message {
-  color: #2e7d32;
-  background-color: #e8f5e9;
+  color: #25603B;
+  background-color: #E8F5E9;
+  border: 1px solid #C8E6C9;
   padding: 12px;
   margin: 16px;
   border-radius: 6px;
   text-align: center;
+}
+
+/* Hover für Buttons */
+button:hover {
+  filter: brightness(0.95);
+  transition: filter 0.2s ease;
 }

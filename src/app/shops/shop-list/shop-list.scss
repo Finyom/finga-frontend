@@ -1,60 +1,90 @@
+/* Hauptcontainer */
 .shop-container {
   padding: 24px;
+  background-color: #F4F9FC;
 }
 
+/* Shop-Header: gemeinsamer umrandeter Bereich */
 .shop-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
 
+  padding: 20px 24px;
   margin-bottom: 20px;
+
+  background-color: #EAF4FA;
+  border: 1px solid #DCEAF2;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(53, 109, 140, 0.08);
+
+  font-family: inherit;
+  color: #356D8C;
+  box-sizing: border-box;
 }
 
+/* Seitentitel */
 .shop-header h1 {
   margin: 0;
+  color: #356D8C;
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: normal;
 }
 
+/* Suchfeld */
 .search-field {
   width: 320px;
 }
 
+/* Anzahl der Shops */
 .count-card {
   margin-bottom: 20px;
+  border-left: 4px solid rgb(120, 180, 210);
+  background-color: #FFFFFF;
 }
 
 .count-card mat-card-content {
   padding: 16px;
 }
 
+/* Keine Shops vorhanden */
 .empty-card {
   text-align: center;
   padding: 30px;
+  background-color: #F0F7FB;
 }
 
 .empty-card mat-icon {
   font-size: 40px;
   width: 40px;
   height: 40px;
+  color: rgb(120, 180, 210);
 }
 
+/* Shop-Liste */
 .shop-list {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
+/* Shop-Card */
 .shop-card {
   width: 100%;
-}
-
-.shop-card {
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  border: 1px solid #DCEAF2;
 }
 
 .shop-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px rgba(80, 140, 180, 0.20);
 }
 
 .shop-card mat-card-content {
@@ -65,6 +95,7 @@
   margin: 0;
 }
 
+/* Titelbereich */
 .title-section {
   display: flex;
   align-items: center;
@@ -73,20 +104,44 @@
 
 .title-section h1 {
   margin: 0;
+  color: #356D8C;
 }
 
+/* Shop hinzufügen */
 .add-shop-card {
   margin-bottom: 20px;
+  border: 1px solid #DCEAF2;
+  border-radius: 12px;
+  background-color: #FFFFFF;
 }
 
+/* Shop hinzufügen Button */
+.add-shop-button {
+  background-color: #FFFFFF;
+  color: #356D8C !important;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: normal;
+  border: 1px solid #DCEAF2;
+  border-radius: 25px;
+  box-shadow: none;
+}
+
+.add-shop-button:hover {
+  background-color: #EAF4FA;
+  color: #356D8C !important;
+}
+
+/* Formulare */
 .full-width {
   width: 100%;
   margin-top: 10px;
 }
 
+/* Shop-Bild */
 .shop-photo {
   position: relative;
-
   width: 100%;
   height: 300px;
 
@@ -95,32 +150,29 @@
   background-repeat: no-repeat;
 
   border-radius: 8px 8px 0 0;
-
   overflow: hidden;
 }
 
+/* Bild-Overlay */
 .shop-photo-overlay {
   position: absolute;
-
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
 
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(25, 65, 95, 0.12);
 }
 
+/* Shop-Informationen auf dem Bild */
 .shop-info {
   position: absolute;
-
   left: 0;
   right: 0;
   bottom: 0;
 
   padding: 20px;
-
   color: white;
-
   z-index: 1;
 }
 
@@ -139,6 +191,27 @@
 .shop-info p {
   margin-top: 10px;
   margin-bottom: 0;
-
   color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .shop-container {
+    padding: 16px;
+  }
+
+  .shop-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .search-field {
+    width: 100%;
+  }
+
+  .shop-header h1 {
+    font-size: 22px;
+  }
 }

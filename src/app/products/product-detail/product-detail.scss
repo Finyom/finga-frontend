@@ -2,12 +2,18 @@
   width: 100%;
   padding: 30px;
   box-sizing: border-box;
+  background-color: #F4F9FC;
+  min-height: 100vh;
 }
 
 .product-detail-card {
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
+  background-color: #FFFFFF;
+  border: 1px solid #DCEAF2;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(53, 109, 140, 0.08);
 }
 
 .product-info {
@@ -24,6 +30,7 @@
 .label {
   font-weight: 600;
   margin-bottom: 8px;
+  color: #356D8C;
 }
 
 .product-actions {
@@ -35,23 +42,73 @@
   box-sizing: border-box;
 }
 
+/* Produktbilder */
+.product-gallery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin: 20px auto 8px;
+}
+
 .product-detail-photo {
   width: 100%;
-  max-width: 600px;
+  max-width: 500px;
   height: 350px;
-  margin: 20px auto;
+  flex: 1;
   overflow: hidden;
   border-radius: 8px;
+  border: 1px solid #DCEAF2;
+  background-color: #FFFFFF;
 }
 
 .product-detail-photo img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
+  object-fit: contain;
+  filter: none;
+  transition: transform 0.3s ease;
 }
 
-/* Meldung nach einer Warenkorb-Aktion */
+.product-detail-photo:hover img {
+  transform: scale(1.02);
+}
+
+.product-gallery button {
+  flex-shrink: 0;
+  color: #356D8C;
+}
+
+.product-gallery button:hover {
+  color: #78B4D2;
+}
+
+.photo-counter {
+  text-align: center;
+  color: #5D8198;
+  font-size: 14px;
+  margin: 8px 0 20px;
+}
+
+/* Zusätzliche Foto-Vorschau */
+.photo-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.product-photo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  filter: none;
+}
+
+/* Erfolgsmeldung nach einer Warenkorb-Aktion */
 .success-message,
 .error-message {
   display: flex;
@@ -73,108 +130,63 @@
 
 /* Fehlermeldung */
 .error-message {
-  color: #a61b1b;
-  background-color: #fff0f0;
-  border: 1px solid #f0b8b8;
-
-  p {
-    margin: 0;
-  }
-
-  button {
-    align-self: flex-start;
-    margin-top: 4px;
-    border-radius: 6px;
-    font-weight: 500;
-  }
+  color: #A61B1B;
+  background-color: #FFF0F0;
+  border: 1px solid #F0B8B8;
 }
 
-/* Hover-Effekt für den Anmeldebutton */
+.error-message p {
+  margin: 0;
+}
+
+.error-message button {
+  align-self: flex-start;
+  margin-top: 4px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
 .error-message button:hover {
   filter: brightness(1.08);
 }
 
-/* Responsive Darstellung auf kleinen Bildschirmen */
+/* Zurück-Button */
+.back-button-container {
+  position: fixed;
+  bottom: 20px;
+  left: 24px;
+  z-index: 1000;
+  background-color: #FFFFFF;
+  padding: 8px 0;
+  border-radius: 8px;
+}
+
+/* Responsive Darstellung */
 @media (max-width: 600px) {
+  .detail-container {
+    padding: 16px 10px;
+  }
+
   .success-message,
   .error-message {
     padding: 12px;
     font-size: 13px;
   }
-}
 
-.photo-preview {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.product-photo {
-  width: 120px;
-  height: 120px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.error-message {
-  color: #d32f2f;
-}
-
-.product-gallery {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-  margin: 20px auto 8px;
-}
-
-.product-detail-photo {
-  width: 100%;
-  max-width: 500px;
-  height: 350px;
-  flex: 1;
-  overflow: hidden;
-  border-radius: 8px;
-  border: 1px solid #ddd;
-}
-
-.product-detail-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.product-gallery button {
-  flex-shrink: 0;
-}
-
-.photo-counter {
-  text-align: center;
-  color: #666;
-  font-size: 14px;
-  margin: 8px 0 20px;
-}
-
-@media (max-width: 600px) {
   .product-gallery {
-    gap: 2px;
+    gap: 4px;
   }
 
   .product-detail-photo {
     height: 240px;
   }
+
+  .photo-counter {
+    margin-bottom: 16px;
+  }
+
+  .back-button-container {
+    left: 12px;
+    bottom: 12px;
+  }
 }
-
-
-.back-button-container {
-  position: fixed;
-  bottom: 20px;;
-  left: 24px;
-  z-index: 1000;
-  background-color: white;
-  padding: 8px 0;
-}
-

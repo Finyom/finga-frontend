@@ -108,6 +108,7 @@
         @if (canDeleteProduct()) {
           <button
             mat-raised-button
+            style=" color: #356D8C ;"
             color="warn"
             type="button"
             (click)="deleteProduct(product.id, $event)">
@@ -120,6 +121,7 @@
         @if (canEditProduct()) {
           <button
             mat-raised-button
+            style=" color: #356D8C ;"
             type="button"
             (click)="editProduct()">
             Bearbeiten
@@ -135,7 +137,7 @@
   }
 
   <button
-    mat-raised-button
+    mat-raised-button style=" color: #356D8C ;"
     type="button"
     (click)="goBack()" class="back-button-container">
     Zurück

@@ -1,16 +1,27 @@
+/* =========================================
+   Shop-Formular – FingA Blue Design
+   ========================================= */
+
+/* Shop-Card */
 .shop-card {
   width: 100%;
   max-width: none;
   box-sizing: border-box;
   height: 100%;
   max-height: none;
+
+  background-color: #FFFFFF;
+  border: 1px solid #DCEAF2;
+  border-radius: 12px;
 }
 
+/* Formularfelder */
 mat-form-field {
   width: 100%;
   margin-top: 16px;
 }
 
+/* Aktionen */
 .actions {
   display: flex;
   justify-content: flex-end;
@@ -18,13 +29,20 @@ mat-form-field {
   margin-top: 24px;
 }
 
+/* Fehlermeldung */
 .error-message {
   margin-top: 16px;
   padding: 12px;
-  border-radius: 4px;
-  background-color: #ffebee;
-  color: #b71c1c;
+  border-radius: 8px;
+
+  background-color: #FFEBEE;
+  color: #B71C1C;
+  border: 1px solid #FFCDD2;
 }
+
+/* =========================================
+   Foto-Bereich
+   ========================================= */
 
 .photo-section {
   margin-top: 20px;
@@ -33,34 +51,68 @@ mat-form-field {
 
 .photo-section h3 {
   margin-bottom: 12px;
+  color: #356D8C;
 }
 
+/* Foto-Vorschau und Platzhalter */
 .photo-preview,
 .no-photo {
   width: 300px;
+  max-width: 100%;
   height: 200px;
   margin-bottom: 15px;
   border-radius: 8px;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
+/* Bild */
 .photo-preview img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
+
+  /* Bild bleibt klar */
+  filter: none;
 }
 
+/* Kein Foto vorhanden */
 .no-photo {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px dashed #aaa;
-  color: #777;
+
+  border: 1px dashed #78B4D2;
+  background-color: #F4F9FC;
+  color: #356D8C;
 }
 
+/* Ausgewählte Datei */
 .selected-file {
   margin-top: 10px;
-  color: #666;
+  color: #356D8C;
   font-size: 14px;
+}
+
+/* =========================================
+   Responsive Design
+   ========================================= */
+
+@media (max-width: 560px) {
+  .actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+
+  .photo-preview,
+  .no-photo {
+    width: 100%;
+    height: 220px;
+  }
 }

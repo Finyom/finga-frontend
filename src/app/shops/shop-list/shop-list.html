@@ -11,7 +11,7 @@
       @if (isAdmin) {
         <button
           mat-raised-button
-          (click)="addShop()">
+          (click)="addShop()" class="add-shop-button">
 
           Shop hinzufügen
 
@@ -142,11 +142,11 @@
             @if (isAdmin) {
 
               <button
-                mat-raised-button
+                mat-raised-button style=" color: #356D8C;"
                 type="button"
                 (click)="$event.stopPropagation(); editShop(shop.id)">
 
-                <mat-icon>
+                <mat-icon style="color: #356D8C;">
                   edit
                 </mat-icon>
 
@@ -156,12 +156,12 @@
 
 
               <button
-                mat-raised-button
+                mat-raised-button style=" color: #356D8C;"
                 color="warn"
                 type="button"
                 (click)="deleteShop(shop.id, $event)">
 
-                <mat-icon>
+                <mat-icon style="color: #356D8C;">
                   delete
                 </mat-icon>
 
@@ -173,11 +173,11 @@
 
 
             <button
-              mat-raised-button
+              mat-raised-button style=" color: #356D8C;"
               type="button"
               (click)="$event.stopPropagation(); openProducts(shop.id)">
 
-              <mat-icon>
+              <mat-icon style="color: #356D8C;">
                 inventory_2
               </mat-icon>
 
