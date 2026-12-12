@@ -146,6 +146,17 @@
 
           </mat-form-field>
 
+          <mat-form-field appearance="outline">
+            <mat-label>Minimum Stock</mat-label>
+            <input
+              matInput
+              type="number"
+              min="0"
+              [(ngModel)]="product.minimumStock"
+              name="minimumStock"
+              required>
+          </mat-form-field>
+
         </form>
 
       </mat-card-content>

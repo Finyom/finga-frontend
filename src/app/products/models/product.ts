@@ -1,9 +1,11 @@
+
 export interface Product {
   id: number;
   name: string;
   description: string;
   price: number;
   stock: number;
+  minimumStock: number;
   shopId: number;
   photoPath: string;
   photoPaths?: string[];
@@ -16,6 +18,7 @@ export interface CreateProductRequest {
   description: string;
   price: number;
   stock: number;
+  minimumStock: number;
 }
 
 export interface UpdateProductRequest {
@@ -23,4 +26,5 @@ export interface UpdateProductRequest {
   description: string;
   price: number;
   stock: number;
+  minimumStock: number;
 }

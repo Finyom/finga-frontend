@@ -9,6 +9,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
+import { CommonModule } from '@angular/common';
 
 import { ProductService } from '../services/product';
 import { Product } from '../models/product';
@@ -26,7 +27,8 @@ import { environment } from '../../../environments/environment';
   imports: [
     MatCardModule,
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
+    CommonModule
   ],
   templateUrl: './product-detail.html',
   styleUrl: './product-detail.scss'
@@ -72,6 +74,7 @@ export class ProductDetail implements OnInit {
       .subscribe({
         next: (user: CurrentUser) => {
           this.currentUser = user;
+          this.cdr.detectChanges();
         },
 
         error: (error: unknown) => {
@@ -115,7 +118,6 @@ export class ProductDetail implements OnInit {
   }
 
   canEditProduct(): boolean {
-
     if (!this.currentUser) {
       return false;
     }
@@ -125,9 +127,8 @@ export class ProductDetail implements OnInit {
     }
 
     if (this.currentUser.role === 'USER_ADMIN') {
-      return this.currentUser.shopIds.includes(this.shopId);
+      return this.currentUser.shopIds?.includes(this.shopId) ?? false;
     }
-    this.cdr.detectChanges();
 
     return false;
   }
@@ -206,19 +207,7 @@ export class ProductDetail implements OnInit {
   }
 
   canDeleteProduct(): boolean {
-    if (!this.currentUser) {
-      return false;
-    }
-
-    if (this.currentUser.role === 'ADMIN') {
-      return true;
-    }
-
-    if (this.currentUser.role === 'USER_ADMIN') {
-      return this.currentUser.shopIds.includes(this.shopId);
-    }
-    this.cdr.detectChanges();
-    return false;
+    return this.canEditProduct();
   }
 
   deleteProduct(
@@ -302,6 +291,16 @@ export class ProductDetail implements OnInit {
       }
     });
   }
+
+  openInventory(): void {
+  this.router.navigate([
+    '/shops',
+    this.shopId,
+    'products',
+    this.productId,
+    'inventory'
+  ]);
+}
 
 
 }

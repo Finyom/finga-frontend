@@ -35,11 +35,11 @@
 
 .product-actions {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  width: 100%;
-  padding: 16px 24px;
-  box-sizing: border-box;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
 }
 
 /* Produktbilder */

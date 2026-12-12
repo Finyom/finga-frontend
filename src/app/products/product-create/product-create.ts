@@ -48,7 +48,8 @@ export class ProductCreate implements OnInit {
     name: '',
     description: '',
     price: 0,
-    stock: 0
+    stock: 0,
+    minimumStock: 0
   };
 
   // Ausgewählte Bilddateien

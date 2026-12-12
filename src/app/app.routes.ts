@@ -15,6 +15,7 @@ import { UserList } from './users/user-list/user-list';
 import { adminGuard } from './auth/admin-guard';
 import { CartComponent } from './cart/cart';
 import { LayoutComponent } from './layout/layout';
+import { InventoryPage } from './inventory/inventory-page/inventory-page';
 
 
 export const routes: Routes = [
@@ -64,6 +65,11 @@ export const routes: Routes = [
       {
         path: 'shops/:shopId/products/:productId',
         component: ProductDetail
+      },
+      {
+        path: 'shops/:shopId/products/:productId/inventory',
+        component: InventoryPage,
+        canActivate: [authGuard]
       },
       {
         path: 'users',

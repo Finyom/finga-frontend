@@ -1,0 +1,154 @@
+
+<div class="inventory-container">
+
+  <div class="page-header">
+    <div>
+      <h1>Inventory Management</h1>
+      <p>Manage stock and monitor inventory movements.</p>
+    </div>
+
+    <button class="back-button" (click)="goBack()">
+      Back to Product
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="info-message">
+    Loading inventory...
+  </div>
+
+  <ng-container *ngIf="product">
+
+    <section class="product-card">
+      <div>
+        <span class="section-label">Product</span>
+        <h2>{{ product.name }}</h2>
+        <p>{{ product.description }}</p>
+      </div>
+
+      <div class="stock-information">
+        <div class="stock-box">
+          <span>Current Stock</span>
+          <strong>{{ product.stock }}</strong>
+        </div>
+
+        <div class="stock-box">
+          <span>Minimum Stock</span>
+          <strong>{{ product.minimumStock }}</strong>
+        </div>
+
+        <span
+          class="stock-status"
+          [class.low-stock]="isLowStock()">
+          {{ isLowStock() ? 'Low Stock' : 'Stock Available' }}
+        </span>
+      </div>
+    </section>
+
+    <section class="movement-card">
+      <h2>Record Inventory Movement</h2>
+
+      <form (ngSubmit)="submitMovement()">
+
+        <div class="form-group">
+          <label for="action">Movement Type</label>
+
+          <select
+            id="action"
+            name="action"
+            [(ngModel)]="selectedAction"
+            (ngModelChange)="onActionChange()">
+
+            <option value="STOCK_IN">Stock In</option>
+            <option value="STOCK_OUT">Stock Out</option>
+            <option value="RETURN">Return</option>
+            <option value="DAMAGE">Damage</option>
+            <option value="ADJUSTMENT">Adjustment</option>
+
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="quantity">
+            Quantity
+            <span *ngIf="selectedAction === 'ADJUSTMENT'">
+              (negative or positive)
+            </span>
+          </label>
+
+          <input
+            id="quantity"
+            name="quantity"
+            type="number"
+            [(ngModel)]="quantity"
+            [placeholder]="selectedAction === 'ADJUSTMENT'
+              ? 'Example: -3 or 5'
+              : 'Enter quantity'"
+            required />
+        </div>
+
+        <div class="form-group">
+          <label for="reason">Reason</label>
+
+          <textarea
+            id="reason"
+            name="reason"
+            [(ngModel)]="reason"
+            placeholder="Enter reason for this movement"
+            rows="3">
+          </textarea>
+        </div>
+
+        <div *ngIf="successMessage" class="success-message">
+          {{ successMessage }}
+        </div>
+
+        <div *ngIf="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </div>
+
+        <button
+          type="submit"
+          class="submit-button"
+          [disabled]="submitting">
+
+          {{ submitting ? 'Saving...' : 'Save Movement' }}
+
+        </button>
+
+      </form>
+    </section>
+
+    <section class="history-card">
+      <h2>Transaction History</h2>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Movement</th>
+              <th>Quantity</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let transaction of transactions">
+              <td>{{ transaction.createdAt | date:'dd.MM.yyyy HH:mm' }}</td>
+              <td>{{ getActionLabel(transaction.transactionType) }}</td>
+              <td>{{ transaction.quantity }}</td>
+              <td>{{ transaction.reason || '—' }}</td>
+            </tr>
+
+            <tr *ngIf="transactions.length === 0">
+              <td colspan="4" class="empty-message">
+                No inventory transactions found.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </ng-container>
+</div>

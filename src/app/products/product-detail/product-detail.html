@@ -103,6 +103,7 @@
               }
       </button>
 
+       
       <mat-card-actions class="product-actions">
 
         @if (canDeleteProduct()) {
@@ -117,6 +118,15 @@
             Löschen
           </button>
         }
+
+        @if (canEditProduct()){
+          <button
+            mat-raised-button
+            (click)="openInventory()">
+            <mat-icon>inventory_2</mat-icon>
+            Inventory verwalten
+          </button>
+        } 
 
         @if (canEditProduct()) {
           <button

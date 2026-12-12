@@ -54,6 +54,7 @@ export class ProductEdit implements OnInit, OnDestroy {
     description: '',
     price: 0,
     stock: 0,
+    minimumStock: 0,
     shopId: 0,
     photoPath: '',
     createdAt: '',
@@ -103,7 +104,7 @@ export class ProductEdit implements OnInit, OnDestroy {
           // Deshalb kann hier nur ein vorhandenes Foto angezeigt werden.
           if (product.photoPath) {
             this.photoPreviews = [
-              `§{this.apiUrl}/${product.photoPath}`
+              `${this.apiUrl}/${product.photoPath}`
             ];
           }
 
@@ -201,7 +202,8 @@ export class ProductEdit implements OnInit, OnDestroy {
       name: this.product.name,
       description: this.product.description,
       price: this.product.price,
-      stock: this.product.stock
+      stock: this.product.stock,
+      minimumStock: this.product.minimumStock
     };
 
     this.productService
